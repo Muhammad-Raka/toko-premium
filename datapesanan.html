@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Pembeli</title>
+
+<style>
+body {
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(circle at top, #0f172a, #020617);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+/* CONTAINER */
+.container {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+    padding: 30px;
+    border-radius: 20px;
+    width: 320px;
+
+    box-shadow:
+        0 0 20px rgba(56,189,248,0.3),
+        0 0 40px rgba(168,85,247,0.2);
+}
+
+/* TITLE */
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #38bdf8;
+    text-shadow: 0 0 10px #38bdf8;
+}
+
+/* INPUT */
+.input-group {
+    position: relative;
+    margin-bottom: 15px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    background: rgba(255,255,255,0.08);
+    color: white;
+    transition: 0.3s;
+}
+
+/* FOCUS EFFECT */
+input:focus {
+    box-shadow:
+        0 0 10px #38bdf8,
+        0 0 20px rgba(56,189,248,0.5);
+}
+
+/* ERROR */
+.error {
+    color: #ff4d4d;
+    font-size: 12px;
+}
+
+/* BUTTON */
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+/* PRIMARY */
+.btn-kirim {
+    background: linear-gradient(45deg, #38bdf8, #a855f7);
+    color: white;
+    box-shadow: 0 0 15px rgba(56,189,248,0.5);
+}
+
+.btn-kirim:hover {
+    box-shadow:
+        0 0 20px #38bdf8,
+        0 0 40px #a855f7;
+}
+
+/* DISABLED */
+.btn-kirim:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* SECOND BUTTON */
+.btn-next {
+    background: #22c55e;
+    margin-top: 10px;
+}
+
+/* SUCCESS */
+.success {
+    text-align: center;
+    color: #22c55e;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Data Pembeli</h2>
+
+    <div class="input-group">
+        <input type="text" id="nama" placeholder="Nama">
+        <div id="errorNama" class="error"></div>
+    </div>
+
+    <div class="input-group">
+        <input type="email" id="email" placeholder="Email">
+        <div id="errorEmail" class="error"></div>
+    </div>
+
+    <div class="input-group">
+        <input type="text" id="wa" placeholder="No WhatsApp">
+        <div id="errorWA" class="error"></div>
+    </div>
+
+    <div class="input-group">
+        <input type="text" id="itemorder" placeholder="Pesanan" readonly>
+    </div>
+
+    <button class="btn-kirim" id="btnKirim" onclick="kirimData()">Kirim</button>
+
+    <a href="konfir.html">
+        <button class="btn-next">Lanjut Pembayaran</button>
+    </a>
+
+    <div id="successMsg" class="success"></div>
+</div>
+
+<script>
+let valid = false;
+
+/* AUTO ISI PRODUK */
+window.onload = function() {
+    let produk = localStorage.getItem("produk");
+    if (produk) {
+        document.getElementById("itemorder").value = produk;
+    }
+}
+
+/* FORMAT WA */
+document.getElementById("wa").addEventListener("input", function() {
+    this.value = this.value.replace(/[^0-9]/g, '');
+});
+
+/* VALIDASI */
+function kirimData() {
+    let nama = document.getElementById("nama").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let wa = document.getElementById("wa").value.trim();
+
+    valid = true;
+
+    document.getElementById("errorNama").innerText = "";
+    document.getElementById("errorEmail").innerText = "";
+    document.getElementById("errorWA").innerText = "";
+    document.getElementById("successMsg").innerText = "";
+
+    if (nama === "") {
+        document.getElementById("errorNama").innerText = "Nama wajib diisi";
+        valid = false;
+    }
+
+    if (!email.includes("@")) {
+        document.getElementById("errorEmail").innerText = "Email tidak valid";
+        valid = false;
+    }
+
+    if (wa.length < 10) {
+        document.getElementById("errorWA").innerText = "Nomor WA tidak valid";
+        valid = false;
+    }
+
+    if (valid) {
+        document.getElementById("successMsg").innerText = "✔ Data valid! Lanjut ke pembayaran 🚀";
+    }
+}
+</script>
+
+</body>
+</html>

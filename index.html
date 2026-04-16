@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Premium Apps Store</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header>
+    <h1>✨ Rachii Store  ✨</h1>
+    <p>Langganan murah, aman & terpercaya</p>
+</header>
+
+<input type="text" id="search" placeholder="🔍 Cari produk..." onkeyup="cariProduk()">
+
+<section class="container">
+
+    <div class="card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg">
+        <h3>Netflix</h3>
+        <p>Rp 25.000</p>
+        <a href="variasinetflix.html">
+        <button onclick="beli('Netflix',25000 )">Beli</button>
+        ></a>
+    </div>
+
+    <div class="card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/2/26/Spotify_logo_with_text.svg">
+        <h3>Spotify</h3>
+        <p>Rp 15.000</p>
+        <a href="variasispotify.html">
+        <button onclick="beli('Spotify',15000 )">Beli</button>
+        </a>
+    </div>
+
+    <div class="card">
+        <img src="canva.jpg">
+        <h3>Canva</h3>
+        <p>Rp 10.000</p>
+        <a href="variasicanva.html">
+        <button onclick="beli('Canva',10000)">Beli</button>
+        </a>
+    </div>
+
+</section>
+
+<div class="checkout" id="checkout">
+    <p id="produk"></p>
+    <p id="harga"></p>
+</div>
+
+<script src="script.js"></script>
+
+<div class="stats-container">
+
+    <div class="stat-card">
+        <div class="icon blue">👥</div>
+        <h2 id="userCount">0</h2>
+        <p>Pengguna Terdaftar</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="icon green">🛒</div>
+        <h2 id="transaksiCount">0</h2>
+        <p>Total Transaksi</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="icon purple">✔</div>
+        <h2 id="pesananCount">0</h2>
+        <p>Pesanan Berhasil</p>
+    </div>
+
+<link rel="stylesheet" href="totproduk.css"> 
+
+</div>
+
+<script src="totproduk.js"></script>
+
+</div>
+
+</body>
+</html>
